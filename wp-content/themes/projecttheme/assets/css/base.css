@@ -1,0 +1,83 @@
+/*
+ * Base
+ */
+body {
+  background-color: var(--surface-cream);
+  color: var(--text-ink);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Visible on light and dark surfaces: dark ring plus white ring */
+:focus-visible {
+  outline: 3px solid var(--text-ink);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 8px var(--surface-white);
+}
+
+.skip-link {
+  position: absolute;
+  top: var(--space-8);
+  left: var(--space-8);
+  z-index: 1100;
+  padding: var(--space-12) var(--space-24);
+  border-radius: var(--radius-16);
+  background-color: var(--surface-white);
+  color: var(--text-ink);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+.container-lg {
+  max-width: 90rem;
+  padding-inline: var(--page-gutter);
+}
+
+/*** Sections ***/
+
+.section {
+  position: relative;
+}
+
+.py-10 {
+  padding-block: var(--section-space);
+}
+
+/* Two sections on the same background share one gap */
+.section--bg-none.py-10 + .section--bg-none.py-10 {
+  padding-top: 0;
+}
+
+.section--bg-light {
+  background-color: var(--surface-white);
+}
+
+.section--bg-sage {
+  background-color: var(--surface-sage);
+}
+
+.section--bg-dark {
+  background-color: var(--brand-deep-forest);
+  color: var(--surface-sand);
+}
+
+.section--bg-rust {
+  background-color: var(--brand-rust);
+  color: var(--surface-white);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

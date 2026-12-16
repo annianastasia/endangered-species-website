@@ -1,0 +1,108 @@
+/*
+ * Menus
+ */
+.main-menu,
+.footer-menu {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.main-menu a {
+  display: inline-block;
+  padding-block: var(--space-8);
+  border-bottom: 3px solid transparent;
+  font-size: 1.625rem;
+  font-weight: 700;
+  line-height: 1.23;
+  text-decoration: none;
+  transition: var(--theme-transition);
+}
+
+.main-menu a:hover,
+.main-menu .current-menu-item a,
+.main-menu .current-page-ancestor a {
+  border-bottom-color: var(--brand-copper);
+  color: var(--surface-white);
+}
+
+.menu-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  width: 3rem;
+  height: 3rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+}
+
+.menu-toggle-icon {
+  display: grid;
+  gap: 0.375rem;
+  width: 1.875rem;
+}
+
+.menu-toggle-icon span {
+  display: block;
+  height: 3px;
+  border-radius: 2px;
+  background-color: currentColor;
+  transition: transform 0.2s ease-in-out, opacity 0.2s ease-in-out;
+}
+
+.menu-toggle[aria-expanded="true"] span:nth-child(1) {
+  transform: translateY(9px) rotate(45deg);
+}
+
+.menu-toggle[aria-expanded="true"] span:nth-child(2) {
+  opacity: 0;
+}
+
+.menu-toggle[aria-expanded="true"] span:nth-child(3) {
+  transform: translateY(-9px) rotate(-45deg);
+}
+
+.footer-menu a {
+  display: inline-block;
+  padding-block: var(--space-4);
+  text-decoration: none;
+}
+
+.footer-menu a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+@media (max-width: 767.98px) {
+  /* display: none keeps closed links out of the tab order */
+  .main-menu-container {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    display: none;
+    width: 100%;
+    padding: var(--space-16) var(--space-24) var(--space-32);
+    background-color: var(--brand-forest);
+  }
+
+  .is-open .main-menu-container {
+    display: block;
+  }
+
+  .main-menu li + li {
+    margin-top: var(--space-8);
+  }
+}
+
+@media (min-width: 768px) {
+  .menu-toggle {
+    display: none;
+  }
+
+  .main-menu {
+    display: flex;
+    gap: clamp(1.5rem, 3.3vw, 3rem);
+  }
+}

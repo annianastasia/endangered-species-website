@@ -1,0 +1,42 @@
+/*
+ * Header
+ */
+.site-header {
+  position: relative;
+  z-index: 1000;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 5.5rem;
+  padding-inline: var(--space-24);
+  background-color: var(--brand-forest);
+  color: var(--surface-sage);
+}
+
+.site-logo {
+  display: block;
+  color: var(--brand-copper);
+  font-family: var(--font-heading);
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.286;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.site-logo span {
+  display: block;
+}
+
+@media (min-width: 768px) {
+  .site-header {
+    min-height: 7.5rem;
+    padding-inline: var(--space-40) var(--page-gutter);
+  }
+}
+
+@media (min-width: 1440px) {
+  .site-header {
+    padding-inline: calc((100vw - 90rem) / 2 + var(--space-40)) calc((100vw - 90rem) / 2 + var(--page-gutter));
+  }
+}

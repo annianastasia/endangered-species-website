@@ -1,0 +1,17 @@
+/*
+ * Theme stylesheet
+ *
+ * Edit the smaller files in this folder. The import order follows the
+ * structure of the theme. The website loads the files one by one (see
+ * configure/js-css.php), this file is the entry point for the editor.
+ */
+@import url("constants.css");
+@import url("fonts.css");
+@import url("base.css");
+@import url("typography.css");
+@import url("header.css");
+@import url("menu.css");
+@import url("footer.css");
+@import url("forms.css");
+@import url("components.css");
+@import url("pages.css");

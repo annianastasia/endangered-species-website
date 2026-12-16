@@ -1,0 +1,88 @@
+/*
+ * Typography
+ */
+html,
+body {
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  font-weight: 500;
+  line-height: 1.58;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: var(--text-h1);
+  line-height: 1.05;
+}
+
+h2 {
+  color: var(--brand-rust);
+  font-size: var(--text-h2);
+  line-height: 1.14;
+}
+
+h3 {
+  font-size: var(--text-h3);
+  line-height: 1.24;
+}
+
+.text-caps {
+  text-transform: uppercase;
+}
+
+.section--bg-dark h1,
+.section--bg-dark h2 {
+  color: var(--brand-copper);
+}
+
+.section--bg-rust h2 {
+  color: inherit;
+}
+
+.lead {
+  font-size: var(--text-lead);
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+a {
+  color: inherit;
+}
+
+.rte > * + * {
+  margin-top: var(--space-24);
+}
+
+.rte p {
+  margin-bottom: 0;
+}
+
+.rte h2 {
+  margin-top: var(--space-48);
+  font-size: var(--text-h3);
+}
+
+.rte {
+  max-width: 44rem;
+  overflow-wrap: break-word;
+}
+
+.rte a {
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}

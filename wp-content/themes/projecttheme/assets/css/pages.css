@@ -1,0 +1,343 @@
+/*
+ * Pages
+ *
+ * Page modules and the species detail page.
+ */
+.section-headline {
+  margin-bottom: clamp(1.5rem, 0.94rem + 2.29vw, 3rem);
+}
+
+/*** Hero and page banner ***/
+
+.intro--hero,
+.intro--banner {
+  display: flex;
+  overflow: hidden;
+  background-color: var(--brand-deep-forest);
+}
+
+.intro--hero > .container-lg,
+.intro--banner > .container-lg {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.intro--hero {
+  min-height: 45rem;
+}
+
+.intro--banner {
+  min-height: 27.5rem;
+}
+
+.intro-content {
+  position: relative;
+  padding-block: var(--space-40);
+}
+
+.intro-content > * + * {
+  margin-top: var(--space-16);
+}
+
+.intro-content .lead,
+.intro-content .lead p {
+  max-width: 35rem;
+  margin-bottom: 0;
+}
+
+.intro--banner .lead,
+.intro--banner .lead p {
+  max-width: 44rem;
+}
+
+.intro-photo {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 21.25rem;
+}
+
+.intro--hero .intro-photo {
+  height: 37rem;
+}
+
+.intro-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--photo-position, 50% 50%);
+}
+
+.intro-photo::after {
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(to bottom, rgb(31 46 30 / 10%), rgb(31 46 30 / 78%) 48%, #1f2e1e);
+  content: "";
+}
+
+.intro--hero .intro-photo::after {
+  background-image: linear-gradient(to bottom, rgb(31 46 30 / 0%), rgb(31 46 30 / 15%) 16%, rgb(31 46 30 / 80%) 36%, #1f2e1e);
+}
+
+@media (max-width: 575.98px) {
+  .intro-content .btn {
+    width: 100%;
+  }
+}
+
+@media (min-width: 992px) {
+  .intro--hero {
+    min-height: min(60rem, max(44rem, calc(100vh - 7.5rem)));
+  }
+
+  .intro--hero > .container-lg {
+    justify-content: center;
+  }
+
+  .intro--banner {
+    min-height: 30rem;
+  }
+
+  .intro-content {
+    padding-block: var(--space-64);
+  }
+
+  .intro--hero .intro-content > * + * {
+    margin-top: var(--space-32);
+  }
+
+  .intro-content h1 {
+    max-width: 9.2em;
+  }
+
+  .intro-photo,
+  .intro--hero .intro-photo {
+    inset: 0 0 0 auto;
+    width: 55.6%;
+    height: 100%;
+  }
+
+  .intro--hero .intro-photo {
+    width: 87.3%;
+  }
+
+  .intro--hero .intro-photo img {
+    object-position: 0 50%;
+  }
+
+  .intro-photo::after {
+    background-image: linear-gradient(to right, #1f2e1e, rgb(31 46 30 / 10%));
+  }
+
+  .intro--hero .intro-photo::after {
+    background-image: linear-gradient(to right, #1f2e1e 10%, rgb(31 46 30 / 90%) 40%, rgb(31 46 30 / 78%) 60%, rgb(31 46 30 / 10%));
+  }
+}
+
+@media (min-width: 1300px) {
+  .intro--hero .intro-photo::after {
+    background-image: linear-gradient(to right, #1f2e1e 6%, rgb(31 46 30 / 86%) 33%, rgb(31 46 30 / 66%) 53%, rgb(31 46 30 / 0%));
+  }
+}
+
+/*** Featured species ***/
+
+.featured-layout {
+  display: grid;
+  gap: var(--space-24);
+}
+
+.stat-list {
+  display: grid;
+  gap: var(--space-16);
+  margin: 0;
+}
+
+@media (min-width: 1100px) {
+  .featured-layout {
+    grid-template-columns: 2fr 1fr;
+  }
+
+  .stat-list {
+    gap: var(--space-24);
+  }
+}
+
+/*** Grids ***/
+
+.species-grid,
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr));
+  gap: var(--space-24);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.species-grid [hidden] {
+  display: none;
+}
+
+.filter + .filter-status {
+  margin: var(--space-16) 0 var(--space-32);
+}
+
+@media (min-width: 1200px) {
+  .species-grid,
+  .feature-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/*** Story: photo and text ***/
+
+.media-text {
+  display: grid;
+  align-items: center;
+  gap: var(--space-24);
+}
+
+.media-text__photo {
+  width: 100%;
+  aspect-ratio: 345 / 280;
+  border-radius: var(--card-radius);
+  object-fit: cover;
+  object-position: 72% 50%;
+}
+
+.media-text h2 {
+  margin-bottom: var(--space-24);
+}
+
+@media (min-width: 992px) {
+  .media-text {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-64);
+  }
+
+  .media-text__photo {
+    aspect-ratio: 592 / 620;
+  }
+}
+
+/*** Call to action ***/
+
+.cta-banner-layout {
+  display: grid;
+  gap: var(--space-24);
+}
+
+.cta-banner-layout p {
+  margin: var(--space-12) 0 0;
+}
+
+.cta_banner.py-10 {
+  padding-block: clamp(3rem, 2.62rem + 1.53vw, 4rem);
+}
+
+@media (min-width: 900px) {
+  .cta-banner-layout {
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: var(--space-64);
+  }
+}
+
+/*** Contact ***/
+
+.contact-layout {
+  display: grid;
+  gap: var(--space-32);
+}
+
+.contact-details dl {
+  margin: var(--space-24) 0 0;
+}
+
+.contact-details > p {
+  margin: var(--space-24) 0 0;
+}
+
+.contact-details dt {
+  color: var(--brand-rust);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.contact-details dd {
+  margin: var(--space-4) 0 var(--space-24);
+  overflow-wrap: anywhere;
+}
+
+.contact-details a {
+  text-underline-offset: 0.25em;
+}
+
+@media (min-width: 992px) {
+  .contact-layout {
+    grid-template-columns: 1fr 1.115fr;
+    gap: var(--space-64);
+  }
+}
+
+/*** Species detail page ***/
+
+.species-detail {
+  display: grid;
+  gap: var(--space-32);
+}
+
+.species-detail__photo {
+  width: 100%;
+  aspect-ratio: 352 / 300;
+  border-radius: var(--card-radius);
+  object-fit: cover;
+}
+
+.species-detail h1 {
+  margin-block: var(--space-16) var(--space-24);
+  color: var(--brand-rust);
+  font-size: var(--text-h2);
+}
+
+.species-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: var(--space-24);
+  margin: var(--space-32) 0;
+  padding: var(--space-32);
+  border-radius: var(--radius-32);
+  background-color: var(--surface-white);
+}
+
+.species-facts dt {
+  color: var(--brand-rust);
+  font-weight: 700;
+}
+
+.species-facts dd {
+  margin: 0;
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: var(--space-24);
+  padding-block: var(--space-8);
+  font-weight: 700;
+  text-underline-offset: 0.25em;
+}
+
+@media (min-width: 992px) {
+  .species-detail {
+    grid-template-columns: 5fr 7fr;
+    gap: var(--space-64);
+    align-items: start;
+  }
+}
+
+.page-title {
+  margin-bottom: var(--space-32);
+  color: var(--brand-rust);
+  font-size: var(--text-h2);
+}
